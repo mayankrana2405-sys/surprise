@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #ffdeeb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; margin-bottom: 10px; }
+        p { color: #8a3a5f; }
+
+        .btn-group {
+            margin-top: 30px;
+            height: 60px; /* Space for buttons */
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            position: absolute;
+        }
+
+        .hidden { display: none; }
+        
+        #successImage {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        <div id="askScreen">
+            <h1>Will you be my Valentine? 💖</h1>
+            <p>I promise I'm the best choice!</p>
+            <div class="btn-group">
+                <button id="yesBtn">Yes! ✨</button>
+                <button id="noBtn">No 🥺</button>
+            </div>
+        </div>
+
+        <div id="successScreen" class="hidden">
+            <h1>YAY! ❤️</h1>
+            <img id="successImage" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdWswYjBqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif">
+            <p>I love you so much! See you on the 14th!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const audio = document.getElementById('loveSong');
+
+        // The "Run Away" Logic
+        noBtn.addEventListener('mouseover', () => {
+            const container = document.getElementById('container').getBoundingClientRect();
+            // Keep the button within visible bounds but away from the mouse
+            const newX = Math.random() * (window.innerWidth - 100);
+            const newY = Math.random() * (window.innerHeight - 50);
+            
+            noBtn.style.left = `${newX - container.left}px`;
+            noBtn.style.top = `${newY - container.top}px`;
+        });
+
+        // The "Yes" Logic
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('askScreen').classList.add('hidden');
+            document.getElementById('successScreen').classList.remove('hidden');
+            
+            // 1. Play Music
+            audio.play();
+
+            // 2. Launch Confetti!
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        });
+    </script>
+</body>
+</html>
